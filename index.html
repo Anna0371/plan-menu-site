@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наше меню 2.0</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#45b36b">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>🍴 Наше меню 2.0</h1>
+    <nav class="main-nav">
+      <button class="tab active" data-tab="products">🥦 Продукты</button>
+      <button class="tab" data-tab="menu">🍽 Меню</button>
+      <button class="tab" data-tab="recipes">📖 Рецепты</button>
+      <button class="tab" data-tab="shopping">🛒 Покупки</button>
+      <button class="tab" data-tab="prices">💰 Цены</button>
+    </nav>
+    
+  <button id="themeToggle" class="theme-btn">🌙 Тёмная тема</button>
+  </header>
+
+  <main>
+
+    <!-- 🥦 Продукты -->
+    <section id="products" class="tab-content active">
+      <h2>🥦 Продукты дома</h2>
+      <div class="add-row">
+        <input id="productInput" type="text" placeholder="Добавь продукт...">
+        <button id="addProductBtn">Добавить</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter active" data-filter="all">Все</button>
+        <button class="filter" data-filter="needed">Только нужные</button>
+        <button class="filter" data-filter="home">Есть дома</button>
+      </div>
+
+      <div id="productList" class="list"></div>
+    </section>
+
+    <!-- 🍽 Меню недели -->
+    <section id="menu" class="tab-content">
+      <h2>🍽 Меню на неделю</h2>
+
+      <div class="week-selector">
+        <button class="week-btn active" data-week="1">Неделя 1</button>
+        <button class="week-btn" data-week="2">Неделя 2</button>
+        <button class="week-btn" data-week="3">Неделя 3</button>
+      </div>
+
+      <table id="menuTable">
+        <thead>
+          <tr>
+            <th>День</th>
+            <th>Завтрак</th>
+            <th>Обед</th>
+            <th>Ужин</th>
+            <th>Перекус</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <button id="updateShoppingBtn" class="main-btn">🛒 Обновить список покупок</button>
+    </section>
+
+    <!-- 📖 Рецепты -->
+    <section id="recipes" class="tab-content">
+      <h2>📖 Рецепты блюд</h2>
+      <div class="add-row">
+        <input id="newRecipeName" type="text" placeholder="Название блюда...">
+        <button id="addRecipeBtn">➕ Добавить рецепт</button>
+      </div>
+
+      <input id="recipeSearch" type="text" placeholder="🔍 Поиск по рецептам...">
+
+      <div id="recipeList" class="cards"></div>
+    </section>
+
+    <!-- 🛒 Покупки -->
+    <section id="shopping" class="tab-content">
+      <h2>🛒 Список покупок</h2>
+
+      <div id="shoppingList" class="list">
+        <!-- сюда попадут только нужные продукты -->
+      </div>
+
+      <div class="shopping-actions">
+        <button id="clearShoppingBtn">🧹 Очистить список</button>
+        <button id="goToPricesBtn" class="main-btn">💰 Перейти к ценам</button>
+      </div>
+    </section>
+
+    <!-- 💰 Сравнение цен -->
+    <section id="prices" class="tab-content">
+      <h2>💰 Сравнение цен</h2>
+      <div id="accordion" class="accordion"></div>
+      <div id="totalPrices" class="totals"></div>
+      <button id="updatePricesBtn" class="main-btn">🔄 Обновить сравнение</button>
+    </section>
+
+  </main>
+
+  
+  <div id="notification" class="notification"></div>
+
+  <div class="data-tools">
+  <button id="exportBtn">📤 Экспорт</button>
+  <input type="file" id="importFile" hidden accept=".json">
+  <button id="importBtn">📥 Импорт</button>
+</div>
+
+  <script src="script.js"></script>
+  <script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .register("service-worker.js")
+    .then(() => console.log("✅ Service Worker зарегистрирован"))
+    .catch((err) => console.log("❌ Ошибка SW:", err));
+}
+</script>
+
+</body>
+</html>
